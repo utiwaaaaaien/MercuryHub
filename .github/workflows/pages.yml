@@ -4,24 +4,22 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '0 10 * * 2'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.package.outputs.artifact_name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -35,17 +33,67 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:pages
       - run: node --experimental-strip-types scripts/generate-checks.mjs pages-dist/checks.json
+      - name: Name the Pages artifact for this build attempt
+        id: package
+        run: echo "artifact_name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ steps.package.outputs.artifact_name }}
           path: pages-dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Without a token input, this checks the current run's Actions artifact service.
+      - name: Verify the Pages artifact is available
+        id: artifact
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/pages-package
+      - name: Wait for the artifact to become visible
+        if: steps.artifact.outcome == 'failure'
+        run: sleep 60
+      - name: Verify the Pages artifact again
+        if: steps.artifact.outcome == 'failure'
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/pages-package
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+  record-checks:
+    if: github.event_name != 'push'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/pages-package
       - name: Record scheduled checks in repository
-        if: github.event_name != 'push'
         run: |
-          cp pages-dist/checks.json checks.json
+          tar -xOf "$RUNNER_TEMP/pages-package/artifact.tar" ./checks.json > checks.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add checks.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
           git commit -m "Record link checks $(date -u +%F)"
           git push origin HEAD:main

@@ -6,7 +6,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import sites from "@/lib/sites.json";
 import type { CheckResult } from "@/lib/check-types";
 
-const STALE_MS = 36 * 60 * 60_000;
+const STALE_DAYS = 8;
+const STALE_MS = STALE_DAYS * 24 * 60 * 60_000;
 const REFRESH_MS = 30 * 60_000;
 const labels: Record<string, string> = { reachable: "请求成功", restricted: "自动检测受限", failed: "本次连接失败", error: "本次响应异常", review: "需人工确认", unchecked: "未检测" };
 const categories = [{ id: "all", label: "全部站点", icon: Globe2 }, { id: "真人", label: "真人影视", icon: Film }, { id: "动画", label: "动画资源", icon: Sparkles }];
@@ -174,13 +175,13 @@ export default function Home() {
     <header className="topbar"><a href="./" className="brand" aria-label="MercuryHub 首页"><span className="brand-icon"><Clapperboard size={20} /></span><span>MercuryHub</span></a><span className="brand-subtitle">影视资源导航</span><button className={`help-toggle ${showHelp ? "selected" : ""}`} onClick={() => setShowHelp(v => !v)} aria-expanded={showHelp} aria-controls="check-help"><CircleHelp size={17} /><span>检测说明</span></button></header>
     <main className="main-wrap">
       <section className="intro"><h1>好资源，直接抵达。</h1><p>按星级浏览 {sites.length} 个影视资源站点，选择入口即可打开。</p></section>
-      {showHelp && <section id="check-help" className="help-panel"><h2>检测结果应该怎么看？</h2><p>GitHub Actions 每天从服务器检测一次清单中的站点，页面显示最近一次发布的结果。检测可能因 GitHub 任务延迟或网站防护而晚于计划时间，请以页面上的检测时间为准。</p><p>检测网络与您当前的网络、代理和登录状态可能不同。“请求成功”只表示入口返回成功响应，不保证资源可下载。“自动检测受限”表示检测请求被拒绝、需要安全验证或登录，浏览器可能仍可打开；它不等于网站不可用。超时和跨域跳转也请手动打开确认。</p></section>}
+      {showHelp && <section id="check-help" className="help-panel"><h2>检测结果应该怎么看？</h2><p>GitHub Actions 每周二北京时间 10:00 开始检测，页面显示最近一次发布的结果。任务可能延迟，请以实际检测时间为准。</p><p>检测网络与您当前的网络、代理和登录状态可能不同。“请求成功”只表示入口返回成功响应，不保证资源可下载。“自动检测受限”表示检测请求被拒绝、需要安全验证或登录，浏览器可能仍可打开；它不等于网站不可用。超时和跨域跳转也请手动打开确认。</p></section>}
       <section className="workspace" aria-label="站点导航与检测">
-        <div className="action-row"><div className="search-wrap"><Search size={20} /><input aria-label="搜索站点名称或网址" placeholder="搜索站点名称或网址…" value={query} onChange={event => setQuery(event.target.value)} />{query && <button onClick={() => setQuery("")} aria-label="清空搜索"><X size={17} /></button>}</div><p className="check-policy">{snapshotAt ? `每日检测 · ${timeLabel(snapshotAt)} 更新` : loadingSnapshot ? "正在读取检测结果…" : "每日检测 · 暂无结果"}</p></div>
+        <div className="action-row"><div className="search-wrap"><Search size={20} /><input aria-label="搜索站点名称或网址" placeholder="搜索站点名称或网址…" value={query} onChange={event => setQuery(event.target.value)} />{query && <button onClick={() => setQuery("")} aria-label="清空搜索"><X size={17} /></button>}</div><p className="check-policy">{snapshotAt ? `每周检测 · ${timeLabel(snapshotAt)} 更新` : loadingSnapshot ? "正在读取检测结果…" : "每周检测 · 暂无结果"}</p></div>
         <div className="filter-row"><Tabs value={category} onValueChange={value => { setCategory(value); if (value !== category) trackAnalytics(categoryEvents[value]); }} className="category-tabs"><TabsList aria-label="资源分类" className="category-list">{categories.map(item => <TabsTrigger key={item.id} value={item.id} className="category-tab"><item.icon size={17} /><span>{item.label}</span><span className="tab-count">{item.id === "all" ? sites.length : sites.filter(site => site.categories.includes(item.id)).length}</span></TabsTrigger>)}</TabsList></Tabs><Select value={status} onValueChange={value => { setStatus(value); if (value !== status) trackAnalytics(statusEvents[value]); }}><SelectTrigger className="status-select" aria-label="筛选检测状态"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">全部状态</SelectItem><SelectItem value="reachable">请求成功</SelectItem><SelectItem value="issues">需要关注</SelectItem><SelectItem value="unchecked">尚未检测</SelectItem></SelectContent></Select></div>
         <div className="monitor-strip"><span className="network-label"><Globe2 size={16} />GitHub 定时检测</span><div className="status-summary"><span><i className="dot reachable" />成功 <b>{goodCount}</b></span><span><i className="dot restricted" />需关注 <b>{issueCount}</b></span><span><i className="dot unchecked" />未检测 <b>{sites.length - Object.keys(results).length}</b></span></div><span className="monitor-note">结果以检测时间为准</span></div>
         {snapshotError && <p className="storage-notice" role="status">{snapshotAt ? "暂时无法获取最新检测结果，当前显示上次读取的结果。" : "检测结果暂不可用，请稍后刷新页面；站点链接仍可打开。"}</p>}
-        {snapshotStale && <p className="storage-notice" role="status">最近一次检测已超过 36 小时，结果可能过期，请手动打开网站核实。</p>}
+        {snapshotStale && <p className="storage-notice" role="status">最近一次检测已超过 {STALE_DAYS} 天，结果可能过期，请手动打开网站核实。</p>}
         <div className="list-heading"><h2>{category === "all" ? "全部资源网站" : category === "真人" ? "真人影视" : "动画资源"}<span>{visible.length}</span></h2><span>按星级从高到低 · 新标签页打开</span></div>
         <div className="site-grid">{visible.map(site => {
           const result = results[site.id];
