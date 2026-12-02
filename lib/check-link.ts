@@ -60,24 +60,32 @@ export async function checkLink(target: { id: string; url: string }, options: Op
           }
         } finally { await reader.cancel().catch(() => {}); }
       }
-      const title = sample.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+      const title = sample.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/\s+/g, " ").trim() ?? "";
       // A challenge-platform URL can also appear on a normal page (JSD/Precursor).
       // Require a challenge title, an actual challenge form, or interstitial options.
       const challengePage = /just a moment|attention required|access denied|verify you are human|安全验证|人机验证|访问验证/i.test(title)
         || /<form\b[^>]*\bid\s*=\s*["']challenge-form["']/i.test(sample)
         || /(?:window\.)?_cf_chl_opt\s*=\s*\{/i.test(sample);
       if (challengePage) return result("restricted", "自动检测遇到安全验证，浏览器可能仍可打开，请手动确认", response.status);
-      if (/\b(sign in|log in|login)\b|登录|登入/i.test(title) || /\/(login|signin)(\/|\?|$)/i.test(current.href)) return result("restricted", "入口跳转或返回登录页，请登录后确认", response.status);
+      const loginTitle = /^(?:(?:sign[ -]in|log[ -]in)(?: to .+)?|login|(?:用户|账号|账户|会员)?登[录入])(?:\s*[|·–—]\s*.+| - .+)?$/i.test(title);
+      if (loginTitle || /\/(login|signin)(\/|$)/i.test(current.pathname)) return result("restricted", "入口跳转或返回登录页，请登录后确认", response.status);
       if (/domain (is )?for sale|buy this domain|域名出售|网站已关闭|站点已关闭/i.test(title)) return result("review", "页面可能已停用或域名正在出售，请手动确认", response.status);
+      if (/^(?:404|(?:404[ :–—-]+)?(?:page )?not found|页面不存在|页面未找到)$/i.test(title)) return result("review", "服务器返回成功状态，但页面可能不存在，请手动确认", response.status);
       if (response.status === 204 || !sample.trim()) return result("review", "服务器响应成功，但未返回可核验的页面内容", response.status);
       return result("reachable", "入口返回成功响应；页面内容及下载资源需自行确认", response.status);
     }
     return result("review", "请手动打开确认");
   } catch (error) {
     if (controller.signal.aborted) return result("failed", "本次请求超时，可重试或手动打开");
-    const message = error instanceof Error ? error.message : "";
-    if (/dns|enotfound|getaddrinfo/i.test(message)) return result("failed", "服务器本次无法解析域名，可稍后重试");
-    if (/ssl|tls|certificate|cert_/i.test(message)) return result("failed", "本次安全连接或证书校验失败");
+    const details = [error, error instanceof Error ? error.cause : undefined]
+      .filter((entry): entry is Error => entry instanceof Error)
+      .map(entry => {
+        const code = "code" in entry ? entry.code : undefined;
+        return typeof code === "string" ? `${entry.message} ${code}` : entry.message;
+      })
+      .join(" ");
+    if (/dns|enotfound|eai_again|getaddrinfo/i.test(details)) return result("failed", "服务器本次无法解析域名，可稍后重试");
+    if (/ssl|tls|certificate|cert_|self_signed|unable_to_verify_leaf_signature/i.test(details)) return result("failed", "本次安全连接或证书校验失败");
     return result("failed", "服务器本次未能连接；可能受网络或网站防护影响");
   } finally { clearTimeout(timer); }
 }

@@ -31,6 +31,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit --incremental false
+      - run: node --experimental-strip-types --test tests/*.test.mjs
       - run: pnpm build:pages
       - run: node --experimental-strip-types scripts/generate-checks.mjs pages-dist/checks.json
       - name: Name the Pages artifact for this build attempt
