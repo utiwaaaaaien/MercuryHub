@@ -4,7 +4,7 @@
 
 ## 使用导航
 
-MercuryHub 收录 18 个影视资源站点，按星级排列。输入站点名称、网址或分类即可搜索，也可以筛选真人影视、动画资源和最近一次检测的状态。展开卡片中的「检测详情」可查看检测时间、响应和跳转地址。
+MercuryHub 收录 18 个影视资源站点，按星级排列。输入一次片名，选择支持搜索的站点即可在新标签页打开结果。切换到「找站点」可按站名、别名、网址或分类搜索，也可以筛选真人影视、动画资源和最近一次检测的状态。展开卡片中的「检测详情」可查看检测时间、响应和跳转地址。
 
 站点使用 Umami 统计访问量、入口点击和筛选操作。可在页底「隐私与统计设置」中关闭统计，选择仅对当前浏览器生效。
 
@@ -29,7 +29,7 @@ node --experimental-strip-types scripts/generate-checks.mjs pages-dist/checks.js
 pnpm exec vite preview --config pages.vite.config.ts
 ```
 
-打开命令输出的本地网址。运行 `pnpm exec tsc --noEmit` 检查类型，运行 `node --experimental-strip-types --test tests/*.test.mjs` 验证链接检测和检测记录读取。
+打开命令输出的本地网址。运行 `pnpm exec tsc --noEmit` 检查类型，运行 `node --experimental-strip-types --test tests/*.test.mjs` 验证片名跳转、站点检索、链接检测和检测记录读取。
 
 ## 许可
 
@@ -37,7 +37,7 @@ pnpm exec vite preview --config pages.vite.config.ts
 
 ## English
 
-MercuryHub is a directory of film and TV resource sites. [Open MercuryHub](https://utiwaaaaaien.github.io/MercuryHub/) to search by name, URL, or category and filter by the latest check result. To turn off Umami analytics in this browser, open **隐私与统计设置** at the bottom of the page. Report a broken link or an incorrect listing in [Issues](https://github.com/utiwaaaaaien/MercuryHub/issues) with the site name and URL.
+MercuryHub is a directory of film and TV resource sites. [Open MercuryHub](https://utiwaaaaaien.github.io/MercuryHub/) to enter a title and open search results on a supported site. Switch to **找站点** to search by site name, alias, URL, or category. You can also filter by the latest check result. To turn off Umami analytics in this browser, open **隐私与统计设置** at the bottom of the page. Report a broken link or an incorrect listing in [Issues](https://github.com/utiwaaaaaien/MercuryHub/issues) with the site name and URL.
 
 GitHub Actions is scheduled to check and publish the links every Tuesday at 10:00 China Standard Time. Scheduled runs can start late or be skipped. A push to `main` or a manual run also triggers a check and deployment. The site shows the actual check time and flags results older than eight days. Results reflect the runner’s network access at the time. A successful request confirms a server response. Content availability depends on the site and your network or sign-in status.
 
