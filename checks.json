@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:00:44.136Z",
+  "generatedAt": "2026-12-22T08:15:42.120Z",
   "results": {
     "mini4k": {
       "id": "mini4k",
@@ -7,8 +7,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://mini4k.io/movies",
-      "checkedAt": "2026-12-15T21:00:22.749Z",
-      "durationMs": 427,
+      "checkedAt": "2026-12-22T08:15:06.085Z",
+      "durationMs": 99,
       "location": "GitHub Actions 服务器网络"
     },
     "rb4k": {
@@ -17,8 +17,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://rb4k.cn/",
-      "checkedAt": "2026-12-15T21:00:23.887Z",
-      "durationMs": 637,
+      "checkedAt": "2026-12-22T08:15:07.136Z",
+      "durationMs": 550,
       "location": "GitHub Actions 服务器网络"
     },
     "seedhub": {
@@ -27,8 +27,8 @@
       "reason": "自动检测遇到安全验证，浏览器可能仍可打开，请手动确认",
       "statusCode": 403,
       "finalUrl": "https://sidhub.cc/",
-      "checkedAt": "2026-12-15T21:00:24.475Z",
-      "durationMs": 88,
+      "checkedAt": "2026-12-22T08:15:07.709Z",
+      "durationMs": 72,
       "location": "GitHub Actions 服务器网络"
     },
     "bitba": {
@@ -37,18 +37,17 @@
       "reason": "网站限制了请求频率，请稍后重试",
       "statusCode": 429,
       "finalUrl": "https://www.bitba.net/",
-      "checkedAt": "2026-12-15T21:00:25.873Z",
-      "durationMs": 899,
+      "checkedAt": "2026-12-22T08:15:09.141Z",
+      "durationMs": 932,
       "location": "GitHub Actions 服务器网络"
     },
     "pomo": {
       "id": "pomo",
-      "state": "reachable",
-      "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
-      "statusCode": 200,
+      "state": "failed",
+      "reason": "本次请求超时，可重试或手动打开",
       "finalUrl": "https://pomo.mom/",
-      "checkedAt": "2026-12-15T21:00:27.322Z",
-      "durationMs": 949,
+      "checkedAt": "2026-12-22T08:15:19.641Z",
+      "durationMs": 10001,
       "location": "GitHub Actions 服务器网络"
     },
     "hdduck": {
@@ -57,8 +56,8 @@
       "reason": "自动检测遇到安全验证，浏览器可能仍可打开，请手动确认",
       "statusCode": 403,
       "finalUrl": "https://hdduck.com/",
-      "checkedAt": "2026-12-15T21:00:27.934Z",
-      "durationMs": 111,
+      "checkedAt": "2026-12-22T08:15:20.184Z",
+      "durationMs": 43,
       "location": "GitHub Actions 服务器网络"
     },
     "butailing": {
@@ -67,8 +66,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "http://www.butailing.com/",
-      "checkedAt": "2026-12-15T21:00:29.293Z",
-      "durationMs": 859,
+      "checkedAt": "2026-12-22T08:15:21.126Z",
+      "durationMs": 443,
       "location": "GitHub Actions 服务器网络"
     },
     "easyoo": {
@@ -77,8 +76,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://www.easyoo.cn/",
-      "checkedAt": "2026-12-15T21:00:30.803Z",
-      "durationMs": 1009,
+      "checkedAt": "2026-12-22T08:15:22.839Z",
+      "durationMs": 1212,
       "location": "GitHub Actions 服务器网络"
     },
     "trex": {
@@ -87,8 +86,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://t-rex.tzfile.com/",
-      "checkedAt": "2026-12-15T21:00:31.878Z",
-      "durationMs": 574,
+      "checkedAt": "2026-12-22T08:15:23.923Z",
+      "durationMs": 584,
       "location": "GitHub Actions 服务器网络"
     },
     "animes": {
@@ -97,8 +96,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://animes.garden/",
-      "checkedAt": "2026-12-15T21:00:32.611Z",
-      "durationMs": 232,
+      "checkedAt": "2026-12-22T08:15:24.628Z",
+      "durationMs": 205,
       "location": "GitHub Actions 服务器网络"
     },
     "dtsma": {
@@ -106,18 +105,18 @@
       "state": "failed",
       "reason": "本次安全连接或证书校验失败",
       "finalUrl": "https://www.dtsma.com/",
-      "checkedAt": "2026-12-15T21:00:33.566Z",
-      "durationMs": 455,
+      "checkedAt": "2026-12-22T08:15:25.601Z",
+      "durationMs": 473,
       "location": "GitHub Actions 服务器网络"
     },
     "4kbt": {
       "id": "4kbt",
-      "state": "reachable",
-      "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
-      "statusCode": 200,
+      "state": "restricted",
+      "reason": "自动检测遇到安全验证，浏览器可能仍可打开，请手动确认",
+      "statusCode": 403,
       "finalUrl": "https://4kbt.org/",
-      "checkedAt": "2026-12-15T21:00:35.662Z",
-      "durationMs": 1596,
+      "checkedAt": "2026-12-22T08:15:26.166Z",
+      "durationMs": 65,
       "location": "GitHub Actions 服务器网络"
     },
     "4k007": {
@@ -126,8 +125,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://www.4k007.com/",
-      "checkedAt": "2026-12-15T21:00:37.083Z",
-      "durationMs": 922,
+      "checkedAt": "2026-12-22T08:15:27.638Z",
+      "durationMs": 972,
       "location": "GitHub Actions 服务器网络"
     },
     "vcb": {
@@ -136,8 +135,8 @@
       "reason": "自动检测遇到安全验证，浏览器可能仍可打开，请手动确认",
       "statusCode": 403,
       "finalUrl": "https://vcb-s.com/archives/138",
-      "checkedAt": "2026-12-15T21:00:37.628Z",
-      "durationMs": 44,
+      "checkedAt": "2026-12-22T08:15:28.171Z",
+      "durationMs": 33,
       "location": "GitHub Actions 服务器网络"
     },
     "acgrip": {
@@ -146,8 +145,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://acg.rip/",
-      "checkedAt": "2026-12-15T21:00:38.534Z",
-      "durationMs": 407,
+      "checkedAt": "2026-12-22T08:15:29.000Z",
+      "durationMs": 329,
       "location": "GitHub Actions 服务器网络"
     },
     "bilibili": {
@@ -156,18 +155,17 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "https://www.bilibili.com/anime/",
-      "checkedAt": "2026-12-15T21:00:40.025Z",
-      "durationMs": 990,
+      "checkedAt": "2026-12-22T08:15:30.251Z",
+      "durationMs": 751,
       "location": "GitHub Actions 服务器网络"
     },
     "suenen": {
       "id": "suenen",
-      "state": "reachable",
-      "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
-      "statusCode": 200,
-      "finalUrl": "https://www.suenen.com/forum-7.htm",
-      "checkedAt": "2026-12-15T21:00:42.572Z",
-      "durationMs": 2046,
+      "state": "failed",
+      "reason": "本次请求超时，可重试或手动打开",
+      "finalUrl": "https://suenen.com/forum-7.htm",
+      "checkedAt": "2026-12-22T08:15:40.751Z",
+      "durationMs": 10000,
       "location": "GitHub Actions 服务器网络"
     },
     "fx57": {
@@ -176,8 +174,8 @@
       "reason": "入口返回成功响应；页面内容及下载资源需自行确认",
       "statusCode": 200,
       "finalUrl": "http://www.fx57.cn/",
-      "checkedAt": "2026-12-15T21:00:44.135Z",
-      "durationMs": 1063,
+      "checkedAt": "2026-12-22T08:15:42.119Z",
+      "durationMs": 868,
       "location": "GitHub Actions 服务器网络"
     }
   }
